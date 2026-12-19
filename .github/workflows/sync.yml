@@ -2,8 +2,12 @@ name: Sync channels
 
 on: 
   schedule:
-    - cron: "15 14 * * *" # daily
-  workflow_dispatch: # on button click
+    - cron: "0 2 * * *" # daily
+  workflow_dispatch:
+
+permissions: 
+  contents: write
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -14,12 +18,12 @@ jobs:
         branch:
         - nixos-unstable
         - nixpkgs-unstable
-        - nixos-24.05
+        - nixos-26.05
+        - nixos-26.11
 
     steps:
     - uses: actions/checkout@v5
       with:
-        # Our ./sync.sh script needs the whole history
         fetch-depth: 0
     - uses: cachix/install-nix-action@v30
     - name: configure git
